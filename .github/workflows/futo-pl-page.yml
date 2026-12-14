@@ -1,0 +1,36 @@
+# Publishes the FUTO-PL download page (klawiatura.dryka.pl) to GitHub Pages.
+# The page reads the newest futo-pl-* release from the GitHub API in the browser,
+# so it only needs deploying when the page itself changes, not on every release.
+name: FUTO-PL page
+
+on:
+  push:
+    branches: [futo-pl]
+    paths:
+      - ".github/futo-pl-page/**"
+      - ".github/workflows/futo-pl-page.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/futo-pl-page
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .github/futo-pl-page
+      - id: deploy
+        uses: actions/deploy-pages@v5
