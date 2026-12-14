@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUTO-PL</title>
+<style>
+  :root { color-scheme: light dark; --accent: #2b6cf6; }
+  body { font: 17px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; }
+  h1 { font-size: 1.8rem; margin: 0 0 .2rem; }
+  .muted { opacity: .7; }
+  .btn { display: block; text-align: center; padding: 1rem; border-radius: 14px; margin: 1rem 0; text-decoration: none; font-weight: 600; }
+  .primary { background: var(--accent); color: #fff; font-size: 1.15rem; }
+  .secondary { border: 1.5px solid var(--accent); color: var(--accent); }
+  ol { padding-left: 1.2rem; }
+  li { margin: .35rem 0; }
+  code { font-size: .9em; }
+</style>
+</head>
+<body>
+  <h1>FUTO-PL</h1>
+  <p class="muted">FUTO Keyboard z polskim dyktowaniem na Parakeet v3</p>
+
+  <p id="version" class="muted">Sprawdzam najnowszą wersję…</p>
+  <a id="download" class="btn primary" href="https://github.com/drymek/android-keyboard/releases">Pobierz najnowszą wersję</a>
+
+  <a class="btn secondary" href="https://github.com/drymek/android-keyboard/releases/download/pl-dictionary-2026-12-14/main_pl_v2.dict">Pobierz polski słownik (4,7 MB)</a>
+  <a class="btn secondary" href="obtainium://add/https://github.com/drymek/android-keyboard">Dodaj do Obtainium (automatyczne aktualizacje)</a>
+
+  <h2>Instalacja</h2>
+  <ol>
+    <li>Stuknij „Pobierz najnowszą wersję”.</li>
+    <li>Otwórz pobrany plik i potwierdź instalację (za pierwszym razem Android poprosi o zgodę na instalowanie z przeglądarki).</li>
+    <li>Aktualizacja instaluje się na poprzednią wersję. Ustawienia, słownik i model Parakeet zostają.</li>
+  </ol>
+  <p class="muted">W Obtainium ustaw filtr tagów wydań na <code>^futo-pl-</code>, żeby pomijał inne wydania z tego repozytorium.</p>
+
+<script>
+  // Newest FUTO-PL release; other releases in this repo (e.g. the dictionary) are skipped.
+  fetch("https://api.github.com/repos/drymek/android-keyboard/releases?per_page=20")
+    .then(r => r.json())
+    .then(releases => {
+      const rel = releases.find(r => r.tag_name.startsWith("futo-pl-") && !r.draft);
+      const apk = rel && rel.assets.find(a => a.name.endsWith(".apk"));
+      if (!apk) throw new Error("no release");
+      document.getElementById("download").href = apk.browser_download_url;
+      const date = new Date(rel.published_at).toLocaleDateString("pl-PL");
+      const mb = (apk.size / 1e6).toFixed(0);
+      document.getElementById("version").textContent = `${rel.name} · ${date} · ${mb} MB`;
+    })
+    .catch(() => {
+      document.getElementById("version").textContent = "Nie udało się sprawdzić wersji. Przycisk otworzy listę wydań.";
+    });
+</script>
+</body>
+</html>
