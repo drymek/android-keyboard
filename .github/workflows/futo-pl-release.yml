@@ -1,0 +1,101 @@
+# Builds the FUTO-PL APK (parakeet flavor, arm64-v8a) and publishes it as a GitHub release.
+# Run it from the Actions tab ("Run workflow") or push a tag named futo-pl-*.
+# Signing uses the FUTO_PL_* repository secrets; the same key must sign every release,
+# or Android refuses to install the update over the previous one.
+name: FUTO-PL release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["futo-pl-*"]
+
+permissions:
+  contents: write
+
+env:
+  # FUTO release this branch is based on. Bump it after rebasing onto a newer FUTO release.
+  FUTO_BASE: "0.1.30"
+  NDK_VERSION: "28.2.13676358"
+  CMAKE_VERSION: "3.22.1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
+          lfs: false
+        env:
+          # The futo-swipe submodule stores its models in Hugging Face LFS; they are fetched below instead.
+          GIT_LFS_SKIP_SMUDGE: "1"
+
+      - name: Fetch futo-swipe LFS files from Hugging Face and verify them
+        run: |
+          set -euo pipefail
+          cd java/assets/futo-swipe
+          rev="$(git rev-parse HEAD)"
+          for f in $(git lfs ls-files -n); do
+            oid="$(sed -n 's/^oid sha256://p' "$f")"
+            [ -n "$oid" ] || { echo "$f is not an LFS pointer"; exit 1; }
+            curl -fsSL --retry 3 -o "$f.download" "https://huggingface.co/futo-org/futo-swipe/resolve/$rev/$f"
+            echo "$oid  $f.download" | sha256sum -c -
+            mv "$f.download" "$f"
+          done
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install NDK and CMake
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION" "cmake;$CMAKE_VERSION" > /dev/null
+
+      - name: Write signing config
+        env:
+          KEYSTORE_B64: ${{ secrets.FUTO_PL_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.FUTO_PL_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.FUTO_PL_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.FUTO_PL_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          echo "$KEYSTORE_B64" | base64 --decode > key.jks
+          {
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyPassword=$KEY_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "storeFile=key.jks"
+          } > keystore.properties
+
+      - name: Version
+        id: version
+        run: |
+          echo "VERSION_CODE=$(git rev-list --first-parent --count HEAD)" >> "$GITHUB_ENV"
+          echo "VERSION_NAME=$FUTO_BASE-pl.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            echo "tag=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=futo-pl-$FUTO_BASE-pl.$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        run: ./gradlew assembleParakeetRelease --console=plain
+
+      - name: Check signature
+        run: |
+          apk=build/outputs/apk/parakeet/release/latinime-parakeet-release.apk
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --print-certs "$apk" | grep -i "SHA-256"
+          cp "$apk" "FUTO-PL-$VERSION_NAME.apk"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.version.outputs.tag }}" "FUTO-PL-$VERSION_NAME.apk" \
+            --target "$GITHUB_SHA" \
+            --title "FUTO-PL $VERSION_NAME" \
+            --notes "FUTO Keyboard $FUTO_BASE with Parakeet TDT 0.6B v3 voice input (arm64-v8a). Package org.futo.inputmethod.latin.parakeet. The Parakeet model is not included; it stays in the app's files directory across updates."
