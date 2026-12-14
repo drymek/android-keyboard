@@ -367,6 +367,7 @@ android {
         parakeet {
             java.srcDirs = ['common/src', 'java/src', 'java/stable/java']
             manifest.srcFile 'java/parakeet/AndroidManifest.xml'
+            res.srcDirs = ['java/parakeet/res']
         }
 
         unstable {

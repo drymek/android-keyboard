@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Not translated on purpose: the same name in every locale, to tell this build apart from the Play Store FUTO. -->
+    <string name="parakeet_app_name" translatable="false">FUTO-PL</string>
+</resources>

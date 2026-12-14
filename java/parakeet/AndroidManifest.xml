@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The stable flavor's manifest, plus a distinct name so this build can be told apart from the Play Store FUTO. -->
+<!-- The stable flavor's manifest, plus a distinct name so this build can be told apart from the Play Store FUTO.
+     The label must be a string resource: KeyboardTextsSet reads applicationInfo.labelRes, which is 0 for a literal. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
-        android:label="FUTO-PL"
+        android:label="@string/parakeet_app_name"
         tools:replace="android:label">
         <service
             android:name="org.futo.inputmethod.latin.LatinIME"
-            android:label="FUTO-PL"
+            android:label="@string/parakeet_app_name"
             tools:replace="android:label" />
 
         <service
