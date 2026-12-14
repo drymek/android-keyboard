@@ -45,7 +45,7 @@ jobs:
             mv "$f.download" "$f"
           done
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
@@ -87,7 +87,9 @@ jobs:
 
       - name: Check signature
         run: |
-          apk=build/outputs/apk/parakeet/release/latinime-parakeet-release.apk
+          # The file is named after the checkout directory (latinime-… locally, android-keyboard-… here)
+          apk="$(ls build/outputs/apk/parakeet/release/*.apk)"
+          [ "$(echo "$apk" | wc -l)" -eq 1 ] || { echo "expected one APK, got: $apk"; exit 1; }
           "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --print-certs "$apk" | grep -i "SHA-256"
           cp "$apk" "FUTO-PL-$VERSION_NAME.apk"
           # Same file under a fixed name, so releases/latest/download/FUTO-PL.apk always points at the newest build
