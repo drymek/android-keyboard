@@ -1,56 +1,110 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FUTO-PL</title>
-<style>
-  :root { color-scheme: light dark; --accent: #2b6cf6; }
-  body { font: 17px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; }
-  h1 { font-size: 1.8rem; margin: 0 0 .2rem; }
-  .muted { opacity: .7; }
-  .btn { display: block; text-align: center; padding: 1rem; border-radius: 14px; margin: 1rem 0; text-decoration: none; font-weight: 600; }
-  .primary { background: var(--accent); color: #fff; font-size: 1.15rem; }
-  .secondary { border: 1.5px solid var(--accent); color: var(--accent); }
-  ol { padding-left: 1.2rem; }
-  li { margin: .35rem 0; }
-  code { font-size: .9em; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Poznaj FUTO-PL na Androida. Pisz z rozbudowanym polskim słownikiem i dyktuj bez połączenia z internetem dzięki modelowi Parakeet.">
+  <title>FUTO-PL — pisz i dyktuj po polsku</title>
+  <link rel="icon" href="assets/znak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="release.js" defer></script>
 </head>
 <body>
-  <h1>FUTO-PL</h1>
-  <p class="muted">FUTO Keyboard z polskim dyktowaniem na Parakeet v3</p>
+  <a class="skip" href="#tresc">Przejdź do treści</a>
+  <header class="mast wrap">
+    <a class="brand" href="#" aria-label="FUTO-PL, początek strony"><img src="assets/znak.svg" width="38" height="38" alt="">FUTO<span>PL</span></a>
+    <nav aria-label="Główna nawigacja">
+      <a href="#roznice">Co wyróżnia FUTO-PL?</a>
+      <a class="nav-install" href="#instalacja">Instalacja <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+  <main id="tresc">
+    <section class="hero wrap" aria-labelledby="tytul">
+      <div class="intro">
+        <p class="eyebrow"><span class="dot"></span> Klawiatura na Androida</p>
+        <h1 id="tytul">Pisz i dyktuj<br><em>po polsku.</em></h1>
+        <p class="lead">FUTO-PL to niezależna wersja FUTO Keyboard. Dostajesz do niej bogatszy polski słownik i dokładniejsze dyktowanie, które działa na Twoim telefonie.</p>
+        <div class="hero-actions">
+          <a class="button" data-apk href="https://github.com/drymek/android-keyboard/releases"><span class="download-icon" aria-hidden="true">↓</span> Pobierz na Androida</a>
+          <a class="more" href="#roznice">Zobacz różnice <span aria-hidden="true">↘</span></a>
+        </div>
+        <p class="version" id="version">APK · Android 7 lub nowszy · ARM64</p>
+      </div>
+      <figure class="product">
+        <div class="poster">
+          <div class="grooves" aria-hidden="true"></div>
+          <div class="phone">
+            <div class="camera" aria-hidden="true"></div>
+            <div class="note"><span>Notatka</span><p>Wziąć książkę<br>na podróż.<i aria-hidden="true"></i></p></div>
+            <img class="keyboard" src="assets/klawiatura.webp" width="540" height="325" alt="Jasna klawiatura FUTO-PL z układem QWERTY i niebieskim klawiszem Enter.">
+            <div class="chin" aria-hidden="true"></div>
+          </div>
+          <span class="keycap cap-a" aria-hidden="true">ą</span>
+          <span class="keycap cap-z" aria-hidden="true">ż</span>
+        </div>
+        <figcaption>FUTO-PL na Androidzie <span>Widok klawiszy z telefonu</span></figcaption>
+      </figure>
+    </section>
 
-  <p id="version" class="muted">Sprawdzam najnowszą wersję…</p>
-  <a id="download" class="btn primary" href="https://github.com/drymek/android-keyboard/releases">Pobierz najnowszą wersję</a>
+    <section class="features wrap" id="roznice" aria-labelledby="roznice-tytul">
+      <p class="eyebrow"><span class="dot"></span> W porównaniu z FUTO Keyboard</p>
+      <h2 id="roznice-tytul">Co zmienia polska wersja?</h2>
+      <div class="cards">
+        <article class="feature speech">
+          <div class="feature-art bars" role="img" aria-label="Wskaźnik błędów słów. FUTO z modelem Whisper 16,6 procent. FUTO-PL z modelem Parakeet 7,7 procent.">
+            <div class="bars-inner">
+              <div class="bar-label">FUTO · Whisper <b>16,6%</b></div><div class="bar original"></div>
+              <div class="bar-label">FUTO-PL · Parakeet <b>7,7%</b></div><div class="bar parakeet"></div>
+            </div>
+          </div>
+          <div class="card-copy"><h3>Mniej poprawek po dyktowaniu</h3>
+            <p>W teście na 150 polskich nagraniach Parakeet popełnił o ponad połowę mniej błędów w zapisie słów niż Whisper z oryginalnego FUTO. Oba modele rozpoznają mowę bez wysyłania nagrania do chmury.</p>
+            <a href="#model">Jak dodać Parakeet? <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="feature dictionary">
+          <div class="feature-art words" aria-hidden="true"><span>prosze</span><i>→</i><strong>proszę</strong></div>
+          <div class="card-copy"><h3>Podpowiedzi z polskimi znakami</h3>
+            <p>Osobny słownik ma 616 tys. form wyrazów, a oryginalny ma ich 195 tys. Zna też częste pary słów. W teście na dialogach trafnie przywracał polskie znaki w 94% przypadków, wobec 80% dla słownika FUTO.</p>
+            <a href="https://github.com/drymek/android-keyboard/releases/download/pl-dictionary-2026-12-14/main_pl_v2.dict">Pobierz słownik <span class="size">· 4,7 MB</span> <span aria-hidden="true">↓</span></a>
+          </div>
+        </article>
+      </div>
+      <details class="method"><summary>Jak porównaliśmy wyniki?</summary>
+        <p>Dyktowanie sprawdziliśmy na tych samych 150 polskich nagraniach FLEURS (24 minuty). Wskaźnik WER zlicza słowa pominięte, dodane i zamienione względem tekstu wzorcowego. Pominęliśmy wielkość liter i interpunkcję. Porównaliśmy Whisper small q8 (beam 5) z Parakeet TDT 0.6B v3 int8.</p>
+        <p>Polskie znaki sprawdziliśmy na 20 tys. linii dialogów OpenSubtitles spoza danych użytych do budowy słownika. Liczyliśmy, jak często pierwsza podpowiedź samego słownika przywróciła poprawną pisownię. Podczas pisania na telefonie klawiatura uwzględnia też inne sygnały.</p>
+      </details>
+    </section>
 
-  <a class="btn secondary" href="https://github.com/drymek/android-keyboard/releases/download/pl-dictionary-2026-12-14/main_pl_v2.dict">Pobierz polski słownik (4,7 MB)</a>
-  <a class="btn secondary" href="obtainium://add/https://github.com/drymek/android-keyboard">Dodaj do Obtainium (automatyczne aktualizacje)</a>
-
-  <h2>Instalacja</h2>
-  <ol>
-    <li>Stuknij „Pobierz najnowszą wersję”.</li>
-    <li>Otwórz pobrany plik i potwierdź instalację (za pierwszym razem Android poprosi o zgodę na instalowanie z przeglądarki).</li>
-    <li>Aktualizacja instaluje się na poprzednią wersję. Ustawienia, słownik i model Parakeet zostają.</li>
-  </ol>
-  <p class="muted">W Obtainium ustaw filtr tagów wydań na <code>^futo-pl-</code>, żeby pomijał inne wydania z tego repozytorium.</p>
-
-<script>
-  // Newest FUTO-PL release; other releases in this repo (e.g. the dictionary) are skipped.
-  fetch("https://api.github.com/repos/drymek/android-keyboard/releases?per_page=20")
-    .then(r => r.json())
-    .then(releases => {
-      const rel = releases.find(r => r.tag_name.startsWith("futo-pl-") && !r.draft);
-      const apk = rel && rel.assets.find(a => a.name.endsWith(".apk"));
-      if (!apk) throw new Error("no release");
-      document.getElementById("download").href = apk.browser_download_url;
-      const date = new Date(rel.published_at).toLocaleDateString("pl-PL");
-      const mb = (apk.size / 1e6).toFixed(0);
-      document.getElementById("version").textContent = `${rel.name} · ${date} · ${mb} MB`;
-    })
-    .catch(() => {
-      document.getElementById("version").textContent = "Nie udało się sprawdzić wersji. Przycisk otworzy listę wydań.";
-    });
-</script>
+    <section class="install" id="instalacja" aria-labelledby="instalacja-tytul">
+      <div class="install-inner wrap">
+        <div><p class="eyebrow"><span class="dot"></span> Instalacja</p>
+          <h2 id="instalacja-tytul">Zacznij od<br>klawiatury.</h2>
+          <p>FUTO-PL możesz zainstalować obok oryginalnego FUTO. Słownik i model do dyktowania dodajesz osobno.</p>
+          <a class="button" data-apk href="https://github.com/drymek/android-keyboard/releases"><span class="download-icon" aria-hidden="true">↓</span> Pobierz na Androida</a>
+        </div>
+        <div class="instructions">
+          <details open><summary>Zainstaluj i włącz FUTO-PL</summary><p>Pobierz plik APK i otwórz go na telefonie. Jeśli Android o to poprosi, zezwól przeglądarce na instalację aplikacji. Uruchom FUTO-PL, włącz ją w ustawieniach klawiatur i wybierz jako domyślną metodę wprowadzania.</p></details>
+          <details><summary>Dodaj polski słownik</summary><p><a href="https://github.com/drymek/android-keyboard/releases/download/pl-dictionary-2026-12-14/main_pl_v2.dict">Pobierz plik słownika</a>. Otwórz <code>main_pl_v2.dict</code> z folderu Pobrane, wybierz FUTO-PL i potwierdź import. W klawiaturze wybierz język polski.</p></details>
+          <details id="model"><summary>Włącz dyktowanie z Parakeet</summary><p>Model zajmuje około 672 MB. Do jego instalacji potrzebujesz komputera z ADB. Bez niego do dyktowania możesz używać modelu Whisper, tak jak w FUTO.</p>
+            <ol>
+              <li>Na komputerze pobierz z <a href="https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/tree/main">katalogu modelu Parakeet</a> cztery pliki wymienione poniżej i umieść je w jednym folderze.</li>
+              <li>Uruchom FUTO-PL na telefonie. Włącz debugowanie USB, podłącz telefon do komputera i zaakceptuj połączenie.</li>
+              <li>W terminalu macOS lub Linux otwórz folder z plikami i wykonaj polecenia.</li>
+            </ol>
+            <pre tabindex="0" aria-label="Polecenia ADB do instalacji modelu"><code>model=/sdcard/Android/data/org.futo.inputmethod.latin.parakeet/files/parakeet-tdt-0.6b-v3
+adb shell mkdir -p "$model"
+adb push encoder.int8.onnx decoder.int8.onnx joiner.int8.onnx tokens.txt "$model/"
+adb shell chmod 755 "$model"
+adb shell "chmod 644 '$model'/*"</code></pre>
+            <p>Wybierz polski język klawiatury i dotknij mikrofonu. FUTO-PL automatycznie użyje wykrytego modelu do polskiego dyktowania.</p>
+          </details>
+          <details><summary>Jak pobierać aktualizacje?</summary><p>Kolejne APK z tej strony instaluj na poprzedniej wersji. Zachowasz ustawienia, słownik i model. Jeśli używasz Obtainium, <a href="obtainium://add/https://github.com/drymek/android-keyboard">dodaj projekt do Obtainium</a> i ustaw filtr tagów na <code>^futo-pl-</code>.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>FUTO-PL · Niezależna wersja FUTO Keyboard</span><a href="https://github.com/drymek/android-keyboard/tree/futo-pl">Kod projektu na GitHubie ↗</a></footer>
 </body>
 </html>
