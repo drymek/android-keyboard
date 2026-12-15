@@ -75,6 +75,14 @@ figcaption { gap: .5rem; padding: .63rem .15rem 0; font-size: .73rem; font-weigh
 figcaption span { font-weight: 450; color: var(--muted); }
 .features { border-top: 1px solid var(--line); padding-block: clamp(2.8rem,5vw,4.6rem); }
 h2 { font-size: clamp(2.3rem,4.15vw,4rem); line-height: 1.03; font-weight: 640; letter-spacing: -.066em; margin: .85rem 0 1.8rem; }
+.basics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(2rem, 6vw, 5rem); }
+.basics h2 { margin-top: 0; margin-bottom: 1rem; }
+.basics p, .basics dd { color: var(--muted); }
+.basics a { display: inline-block; margin-top: 1rem; color: var(--blue); font-weight: 650; }
+.basics dl { margin: 0; }
+.basics dt { font-weight: 700; font-size: 1.15rem; }
+.basics dd { margin: .25rem 0 1.1rem; }
+.basics dd:last-child { margin-bottom: 0; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.4rem; }
 .feature { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: #fffefa; }
 .feature-art { height: clamp(10rem,16vw,14rem); display: flex; justify-content: center; align-items: center; }
